@@ -1,0 +1,126 @@
+#world{object-fit:fill}
+#vitals{top:4.4%;left:3.3%;width:clamp(155px,15vw,285px);padding:12px 14px;background:linear-gradient(93deg,#0b172a8f,transparent);font-size:clamp(12px,1vw,17px)}
+#life{background:linear-gradient(to right,#e54a45,#ffa481)!important}
+#vitals i{height:8px;border-radius:9px;overflow:hidden}
+#region{color:#ffedbe;letter-spacing:.12em;font-size:.85em}
+#ui #pad,#enter,.hint,#look,#right{display:none}
+#compass{position:absolute;right:3.2vw;bottom:4.7vh;width:clamp(128px,12vw,246px);filter:drop-shadow(0 4px 12px #14112166)}
+#radar{display:block;width:100%}
+#atlasKey{position:absolute;right:8%;bottom:6%;border:1px solid #f8e3ac;background:#15283aee;color:#f9e3aa;border-radius:50%;height:22%;aspect-ratio:1;font:600 clamp(11px,1vw,19px) Georgia;pointer-events:auto}
+.portrait #compass,.portrait #notice{display:none}
+#inspectClose,#cancelRoster{position:fixed;right:4%;top:6%;pointer-events:auto;background:#17253cdb;color:#ffe7b8;letter-spacing:.1em;padding:11px 22px;border:1px solid #eed09882;font-size:15px}
+#cancelRoster{position:absolute;top:calc(100% + 2.4vh);right:0}
+#spell{min-width:185px;bottom:1vh}
+#notice{top:21%;color:#fff2ce}
+#objective{top:4%;font-size:clamp(13px,1vw,18px)}
+#enemyInfo:not([hidden])~#notice{top:18%}
+#ui:has(#enemyInfo:not([hidden])) #objective{top:12.5%}
+#guide,#atlas,#result{border-radius:2px;background:linear-gradient(137deg,#182c43f9,#101a2dfa);border:1px solid #d6b980a6;box-shadow:inset 0 0 0 6px #7899b012,0 20px 60px #0004;scrollbar-width:thin}
+#guide{width:min(94vw,524px)}
+#guide h2{margin:.25em 0 .6em;font-size:30px}
+#guide #pixels{font-size:12px;color:#b2c1d3}
+#guide .toolrow{display:flex;gap:9px;margin:21px 0}
+.toolrow button,#quit{flex:1;padding:9px 10px;background:#263b53;border:1px solid #e5cd965e;color:#ffe6bf}
+.toolrow button:hover,#quit:hover{background:#4c5871}
+#quit{width:100%;margin-top:10px}
+#gpu,#performance{color:#becbda;font-size:12px;letter-spacing:.04em;line-height:1.7}
+#performance{margin-top:1px}
+#guide #back,#mapClose{background:linear-gradient(105deg,#edbe78,#ffe7bb,#efc489);border-radius:0;letter-spacing:.24em;font-weight:bold}
+@media(max-width:760px){#spell{left:4%;transform:none;position:absolute}#compass{right:2%;bottom:3%}#vitals{top:2%}#objective{top:7%;left:68%}}
+
+/* Native fullscreen keeps the canvas, reticle and dialogs in one viewport. */
+.screen, .displayRow button {
+  border: 1px solid #eed39870;
+  background: linear-gradient(120deg,#304059aa,#13243acc);
+  color:#ffe6ae;
+  font: 500 14px 'Microsoft YaHei',sans-serif;
+  cursor:pointer;
+}
+.titleTools {
+  position:absolute; top:5.8%; right:4.8%; z-index:3;
+  display:flex; align-items:stretch; gap:10px; pointer-events:auto;
+}
+.qualityPicker {
+  display:flex; gap:8px; align-items:center; padding:0 10px 0 14px;
+  border:1px solid #eed39870; color:#ffe6ae; background:linear-gradient(120deg,#304059aa,#13243acc);
+  font-size:14px; letter-spacing:.08em;
+}
+.qualityPicker select {
+  font:inherit; color:#fff3cf; background:transparent; border:0; cursor:pointer; color-scheme:dark;
+}
+.qualityPicker option { background:#17243c; color:#fff3cf }
+.qualityPicker:focus-within { outline:2px solid #ffdc90; outline-offset:3px }
+.screen {
+  display:flex; align-items:center; gap:10px; padding:9px 16px;
+  letter-spacing:.16em; pointer-events:auto;
+}
+.screen kbd {color:#ffeac8b8;font:12px Georgia;letter-spacing:.08em}
+.screen:hover,.displayRow button:hover {background:#435574;border-color:#f0ca7c}
+.screen:focus-visible,.displayRow button:focus-visible {outline:2px solid #ffdc90;outline-offset:3px}
+.displayRow {display:grid; grid-template-columns:1fr 1.3fr;gap:9px;margin-top:16px}
+.displayRow button {padding:10px 6px}
+#guide .toolrow {margin:9px 0 13px}
+#screenState {font:12px 'Microsoft YaHei',sans-serif;color:#ead2a5;float:right}
+#ui #enter:not([hidden]) {
+  display:block!important;position:absolute;left:50%;top:12.5%;transform:translateX(-50%);
+  padding:7px 16px;width:max-content;max-width:90vw;height:fit-content;
+  font-size:clamp(12px,1vw,16px);color:#fff0d0;
+  background:linear-gradient(90deg,transparent,#121c32bc 14% 86%,transparent);
+  text-align:center;pointer-events:none;
+}
+#ui #enter[hidden], #ui.portrait #enter {display:none!important}
+#spell {width: max-content;min-width:246px}
+#spell #action {display:inline!important;color:#fff4d7;letter-spacing:.05em;font-size:13px;white-space:nowrap}
+#spell.channel #action {color:#ffdf95}
+#spell .caption {min-height:26px; text-shadow:0 1px 4px #000,0 0 8px #160b05,1px 1px 2px #000}
+#spell .bar {height:4px;border-radius:4px}
+#progress {border-radius:4px}
+#spell.channel #progress {background:linear-gradient(90deg,#faad53,#fff7cd)}
+#choices button {touch-action:none}
+#choices .cooling svg {opacity:.47}
+#choices .cooling {filter:saturate(.44)}
+#ui.tracking * {pointer-events:none!important}
+@media(max-width:660px) {
+  .titleTools {right:4%;top:4%;gap:6px}
+  .qualityPicker {padding:0 6px;font-size:12px}
+  .qualityPicker span {display:none}
+  .screen {gap:6px;padding:8px;font-size:12px}
+  .screen kbd {display:none}
+  #spell {transform:scale(.8);transform-origin:bottom left;min-width:202px}
+  #compass {width:clamp(82px,21vw,126px)}
+}
+
+#community h3 {
+  margin: 1.25em 0 .45em;
+  color: #fff1ce;
+  font: 600 22px/1.3 KaiTi,STKaiti,serif;
+  letter-spacing: .08em;
+}
+#community p { margin-top: 0; font-size: 14px; }
+#community dl { grid-template-columns: minmax(0, 1fr) auto; row-gap: 15px; }
+#community dd, #community a { user-select: text; }
+#community dd { font-variant-numeric: tabular-nums; }
+#community a { color: #ffdc9b; text-underline-offset: 4px; }
+#community a:hover, #community a:focus-visible { color: white; }
+#guide:has(#community:not([hidden])) :is(#screenState,#performance) { display:none; }
+
+.qualityRow {display:flex; align-items:center; gap:14px; margin:17px 0 6px}
+.qualityRow b {font-size:14px; font-weight:normal}
+#qualityPresets {display:grid; flex:1; grid-template-columns:repeat(4,1fr); gap:6px}
+#qualityPresets button {
+  padding:6px 2px; color:#eee7d7; font-size:14px; background:#102034;
+  border:1px solid #ebc9785c; border-radius:4px; cursor:pointer;
+}
+#qualityPresets small {display:block; margin-top:2px; color:inherit; opacity:.8; font-size:11px; letter-spacing:.05em}
+#qualityPresets button:hover {border-color:#ebc978}
+#qualityPresets button[aria-pressed=true] {color:#ffdf95; border-color:#f5c884; background:#82573154}
+#tuning #gpu {display:block; color:#becbda; text-align:right; user-select:text; overflow-wrap:anywhere}
+#presets {border-top:1px solid #ebc97840; padding-top:12px}
+@media (max-height:800px) {
+  #guide {padding-block:20px}
+  #guide h2 {font-size:24px; margin:6px 0}
+  #guide .switches, #presets, #tuning label, #guide .toolrow {margin:9px 0}
+  #tuning .qualityRow {margin-top:10px}
+  #tuning .displayRow {margin-top:9px}
+  #pixels {margin:5px 0}
+}
